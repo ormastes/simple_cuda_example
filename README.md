@@ -1,4 +1,8 @@
+<p align="center"><img src="https://raw.githubusercontent.com/ormastes/simple/release/1.0.0/assets/brand/simple-iceman.svg" width="72" alt="Simple"></p>
+
 # Simple CUDA Examples
+
+Part of the [Simple](https://github.com/ormastes/simple) ecosystem (see also [simply](https://github.com/ormastes/simply)).
 
 CUDA exercises from [ormastes/cuda_exercise](https://github.com/ormastes/cuda_exercise) translated to the Simple language. Each exercise demonstrates GPU programming concepts using Simple's built-in GPU/CUDA backend, progressing from basic device queries through transformer-level kernels.
 
@@ -6,13 +10,13 @@ CUDA exercises from [ormastes/cuda_exercise](https://github.com/ormastes/cuda_ex
 
 ```bash
 # Run any example
-bin/simple run examples/08_gpu/simple_cuda_example/00.demo/main.spl
+simple run 00.demo/main.spl
 
 # Run tests
-bin/simple test examples/08_gpu/simple_cuda_example/test/all_spec.spl
+simple test test/all_spec.spl
 
 # Run a specific exercise
-bin/simple run examples/08_gpu/simple_cuda_example/10.cuda_basic/12.First_Kernel/main.spl
+simple run 10.cuda_basic/12.First_Kernel/main.spl
 ```
 
 GPU hardware is **not required** for interpreter mode -- examples that depend on a real device will print a warning and exit gracefully.
@@ -20,7 +24,7 @@ GPU hardware is **not required** for interpreter mode -- examples that depend on
 ## Project Structure
 
 ```
-examples/08_gpu/simple_cuda_example/
+
   lib/                            # Shared helpers
     gpu_test_helpers.spl          # GPU availability checks, alloc/download wrappers
     matrix_helpers.spl            # CPU matrix ops for verification
@@ -78,30 +82,17 @@ Each exercise is assigned a translation tier indicating how closely it maps from
 | **2** | Adapted | The algorithm is the same but the API surface differs. Simple's higher-level constructs (Result types, iterators, RAII memory) replace raw CUDA calls. Examples: error handling, streams, shared memory tiling. |
 | **3** | Reference-only | The C/CUDA version serves as a specification. The Simple implementation uses a fundamentally different approach (e.g., library-level ops instead of hand-written kernels). Examples: cuBLAS equivalents, cuDNN layers, Flash Attention. |
 
-## API Comparison
-
-| C / CUDA | Simple | Notes |
-|----------|--------|-------|
-| `cudaMalloc(&ptr, size)` | `gpu_alloc[f32](gpu, count)` | Returns `GpuArray[T]`, no raw pointers |
-| `cudaMemcpy(dst, src, size, kind)` | `arr.upload(data)` / `arr.download()` | Direction inferred from method |
-| `cudaFree(ptr)` | automatic (RAII) | `GpuArray.drop()` called on scope exit |
-| `cudaGetDeviceCount(&count)` | `gpu_device_count()` | Returns `i64` |
-| `cudaDeviceSynchronize()` | `gpu_sync()?` / `ctx.sync()` | Returns `Result` |
-| `__global__ void kern()` | `@gpu_kernel fn kern():` | Attribute-based kernel marker |
-| `kern<<<grid, block>>>()` | `kern<<<grid: (gx,gy,gz), block: (bx,by,bz)>>>()` | Named launch parameters |
-| `__shared__ float s[]` | `@shared var s: [f32]` | Attribute on variable |
-| `atomicAdd(&x, val)` | `atomic_add(x, val)` | Free function |
-| `cudaStreamCreate(&s)` | `ctx.create_stream()` | Returns `GpuStream` |
-| `cudaError_t` | `Result<T, GpuError>` | Idiomatic error handling |
-
 ## Prerequisites
 
-- **Simple compiler** -- `bin/simple` or `bin/release/simple` (see root README for build instructions)
+- **Simple compiler** -- `simple` on your PATH (see the Simple repository for build instructions)
 - **NVIDIA GPU** (optional) -- required for actual device execution; interpreter mode runs CPU-side stubs
 - **CUDA toolkit** (optional) -- needed only when compiling with `--backend=cuda`
 
 ## Links
 
 - [cuda_exercise (C/CUDA originals)](https://github.com/ormastes/cuda_exercise)
-- [Simple language](https://github.com/ormastes/simple)
-- [/cuda skill documentation](../../.claude/skills/cuda.md)
+- [Simple language](https://github.com/ormastes/simple) and [simply](https://github.com/ormastes/simply)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
