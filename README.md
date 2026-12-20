@@ -24,7 +24,7 @@ GPU hardware is **not required** for interpreter mode -- examples that depend on
 ## Project Structure
 
 ```
-
+simple_cuda_example/
   lib/                            # Shared helpers
     gpu_test_helpers.spl          # GPU availability checks, alloc/download wrappers
     matrix_helpers.spl            # CPU matrix ops for verification
